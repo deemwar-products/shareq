@@ -30,6 +30,9 @@ await symlink("a.txt", path.join(input, "link"));
 const expected = await loadFiles(input);
 const clean = at("clean.mp4");
 await run("node", [SEND, input, "--out", clean]);
+// a poor capture loses codes, and how many depends on the ffmpeg build: these get more spare frames
+const spare = at("spare.mp4");
+await run("node", [SEND, input, "--out", spare, "--frames-factor", "4"]);
 // big enough (~118 blocks) that part of a video cannot be enough
 const bigDir = at("big");
 await mkdir(bigDir);
@@ -159,7 +162,7 @@ test("missing ffmpeg is a clear error", async () => {
 
 for (const kind of ["blur480", "noise320", "defocus", "camera"]) {
   test("degraded video: " + kind, async () => {
-    await degrade(clean, at(kind + ".mp4"), kind);
+    await degrade(spare, at(kind + ".mp4"), kind);
     await receive(at(kind + ".mp4"), "out-" + kind);
   });
 }
