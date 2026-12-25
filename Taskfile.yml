@@ -1,0 +1,20 @@
+version: "3"
+
+tasks:
+  check:
+    desc: Build, round-trip tests (protocol + CLIs), then smoke-test the static server.
+    cmds:
+      - npm run build
+      - npm test
+      - node scripts/smoke.mjs
+
+  build:
+    desc: Webpack production build into dist/.
+    cmds:
+      - npm run build
+
+  deploy:
+    desc: Deploy dist/ to a Cloudflare Pages project. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the environment; set PROJECT to your project name.
+    deps: [build]
+    cmds:
+      - npx wrangler pages deploy dist --project-name {{.PROJECT | default "sharefolder-ui"}} --branch main

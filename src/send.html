@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Send · sharefolder</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css?<%= compilation.hash %>">
+</head>
+<body class="send">
+<div id="frame" class="frame">
+  <div class="mark"><a href="/">sharefolder</a></div>
+<main id="page" class="page">
+  <section id="pick" class="panel drop">
+    <h1>Send a folder or file</h1>
+    <button id="choose" type="button" class="btn primary">Choose folder</button>
+    <input id="input" type="file" multiple hidden aria-label="Choose folder">
+    <button id="files" type="button" class="link">Choose files</button>
+    <p id="hint" class="muted">or drop them here</p>  </section>
+
+  <section id="ready" class="panel" hidden>
+    <h1 id="name" class="name"></h1>
+    <p id="facts" class="muted"></p>
+    <p id="warning" class="warning" hidden></p>
+    <button id="start" type="button" class="btn primary">Start video</button>
+    <button id="save" type="button" class="link">Save as video</button>
+    <label class="speed">Speed
+      <select id="speed">
+        <option value="steady">Steady</option>
+        <option value="normal">Normal</option>
+        <option value="quick">Quick</option>
+        <option value="fast">Fast</option>
+        <option value="faster">Faster</option>
+        <option value="fastest">Fastest</option>
+      </select>
+    </label>
+    <button id="another" type="button" class="link">Send another</button>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <button id="test" type="button" class="link quiet">Test</button>
+  <a id="offline" class="link quiet" href="/send-standalone.html" download="sharefolder-send.html">Download this page for offline use</a>
+</main>
+  <canvas id="still" class="still" role="img" aria-label="Scan with a phone to open the receive page."></canvas>
+  <p class="stillnote">Scan to receive</p>
+  <div id="stage" class="screen" hidden><canvas id="qr" role="img" aria-label="Animated QR code. Point the receiving camera here."></canvas></div>
+</div>
+<div class="strip">
+  <p id="progress" role="status" aria-live="polite"></p>
+  <button id="stop" type="button" class="btn stop" hidden>Stop</button>
+  <button id="shape" type="button" class="link quiet"></button>
+</div>
+</body>
+</html>

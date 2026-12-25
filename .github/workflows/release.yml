@@ -1,0 +1,32 @@
+name: release
+# On a version tag: build, test, and attach the self-contained pages to the release.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: bun install --frozen-lockfile
+      - run: npm run build
+      - run: npm test
+      - name: Collect the release files
+        run: |
+          mkdir out
+          cp dist/send-standalone.html out/send.html
+          cp dist/receive-standalone.html out/receive.html
+          (cd dist && zip -r ../out/site.zip .)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" out/send.html out/receive.html out/site.zip --clobber

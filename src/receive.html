@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Receive · sharefolder</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css?<%= compilation.hash %>">
+</head>
+<body>
+<header class="top"><a href="/">sharefolder</a></header>
+<main class="page">
+  <section id="pick" class="panel">
+    <h1 id="title">Receive a folder</h1>
+    <div class="actions">
+      <button id="camera" type="button" class="btn primary">Use camera</button>
+      <button id="open" type="button" class="btn">Open video file</button>
+      <input id="file" type="file" accept="video/*" hidden aria-label="Open video file">
+    </div>
+    <a id="offline" class="link quiet" href="/receive-standalone.html" download="sharefolder-receive.html">Download this page for offline use</a>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section id="scan" class="scan" hidden>
+    <div id="viewfinder" class="viewfinder"><video id="video" muted playsinline aria-label="Camera view"></video><i></i><i></i><i></i><i></i></div>
+    <div class="meter">
+      <progress id="bar" max="100" value="0" aria-label="Received"></progress>
+      <output id="percent" aria-live="polite">0%</output>
+    </div>
+    <button id="finish" type="button" class="btn" hidden>Done recording</button>
+  </section>
+
+  <section id="card" class="panel" hidden>
+    <h1>Camera test</h1>
+    <p id="advice"></p>
+    <details class="details">
+      <summary>Details</summary>
+      <table class="results"><thead><tr id="heads"></tr></thead><tbody id="results"></tbody></table>
+    </details>
+    <a class="link" href="/receive">Test again</a>
+  </section>
+
+  <section id="done" class="panel" hidden>
+    <h1>Folder received</h1>
+    <p id="facts" class="muted"></p>
+    <a id="download" class="btn primary">Save folder</a>
+    <button id="share" type="button" class="btn" hidden>Share</button>
+    <a class="link" href="/receive">Receive another</a>
+    <ul id="files" class="files" aria-label="Files received"></ul>
+    <div id="preview" class="preview" hidden>
+      <p id="previewName" class="muted"></p>
+      <img id="previewImage" alt="" hidden>
+      <pre id="previewText" tabindex="0" hidden></pre>
+      <p id="previewNote" class="muted" hidden></p>
+    </div>
+  </section>
+
+  <div id="diag" class="diag" hidden>
+    <p id="how" class="muted"></p>
+    <button id="copy" type="button" class="link">Copy</button>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sharefolder</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css?<%= compilation.hash %>">
+</head>
+<body>
+<main class="page">
+  <h1 class="wordmark">sharefolder</h1>
+  <p class="lead">Move a folder between two devices with just a screen and a camera.</p>
+  <nav class="choices" aria-label="What do you want to do?">
+    <a class="choice" href="/send">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      <span><strong>Send</strong><small>Show a folder from this device</small></span>
+    </a>
+    <a class="choice" href="/receive">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      <span><strong>Receive</strong><small>Save a folder onto this device</small></span>
+    </a>
+  </nav>
+</main>
+</body>
+</html>

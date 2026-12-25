@@ -1,0 +1,35 @@
+THIRD-PARTY-NOTICES
+
+shareq includes or builds upon the following open-source components.
+All are distributed under the MIT License unless noted otherwise.
+
+Runtime dependencies (bundled into dist/):
+
+  fflate (0.8.x) — MIT
+    Fast JavaScript zip compression. Used to pack and (on receive) restore
+    folders in-browser.
+    https://github.com/101arrowz/fflate
+
+  qrcode (1.5.x) — MIT
+    QR code generation on canvas. Renders each data frame.
+    https://github.com/soldair/node-qrcode
+
+  zxing-wasm (3.1.x) — MIT (binding); upstream ZXing-C++ is Apache-2.0
+    Barcode decoding (WebAssembly build of ZXing). Decodes QR frames from
+    camera recordings and video files.
+    https://github.com/Sec-ant/zxing-wasm (binding)
+    https://github.com/zxing-cpp/zxing-cpp (upstream)
+
+Build-time dependencies (not distributed in the runtime bundle):
+
+  webpack (5.x) — MIT
+    https://github.com/webpack/webpack
+
+  webpack-cli (5.x) — MIT
+    https://github.com/webpack/webpack-cli
+
+  html-webpack-plugin (5.x) — MIT
+    https://github.com/jantimon/html-webpack-plugin
+
+MIT License text: see LICENSE in this repository.
+Apache-2.0 license text: https://www.apache.org/licenses/LICENSE-2.0
