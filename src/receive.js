@@ -128,7 +128,8 @@ function offerShare(zip, paths, sizes, name) {
 }
 
 // ---- look inside before saving ----
-const IMAGES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", bmp: "image/bmp", ico: "image/x-icon", avif: "image/avif" };
+// SVG is deliberately not previewed: it is active content from an untrusted archive.
+const IMAGES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", bmp: "image/bmp", ico: "image/x-icon", avif: "image/avif" };
 const PREVIEW_MAX = 5_000_000, TEXT_MAX = 200_000;
 const size = (n) => n < 1000 ? n + " bytes" : n < 1e6 ? Math.round(n / 1000) + " KB" : (n / 1e6).toFixed(1) + " MB";
 let shown = null;

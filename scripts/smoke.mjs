@@ -29,5 +29,10 @@ if (!wasm) fail("no .wasm asset in dist/ (run the build first)");
 const type = (await get("/" + wasm)).headers.get("content-type");
 if (type !== "application/wasm") fail(`/${wasm} served as ${type}`);
 
+import { readFile } from "node:fs/promises";
+const h = await readFile(new URL("../dist/_headers", import.meta.url), "utf8");
+for (const needle of ["Content-Security-Policy:", "frame-ancestors 'none'", "Strict-Transport-Security:", "Permissions-Policy:", "X-Frame-Options: DENY"])
+  if (!h.includes(needle)) fail(`dist/_headers is missing ${needle}`);
+
 server.kill();
-console.log(`smoke OK: pages served 200, /${wasm} is application/wasm`);
+console.log(`smoke OK: pages served 200, /${wasm} is application/wasm, _headers present`);

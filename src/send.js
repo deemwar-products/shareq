@@ -1,7 +1,9 @@
 // send: folder -> protocol.encode -> an endless series of QR pictures on screen, or a saved video
 import { encode } from "./protocol.js";
 import { limit, SPEEDS, BORDER, qr, grid, size as sizeOf, origin, frameAt } from "./layout.js";
-if (new URLSearchParams(location.search).has("dense")) limit.short = limit.long = Infinity; // for experiments: as fine as the screen allows
+// experiment knob, local/disk only: never honoured on the hosted site
+const localOnly = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+if (localOnly && new URLSearchParams(location.search).has("dense")) limit.short = limit.long = Infinity; // as fine as the screen allows
 import { mp4 } from "./mp4.js";
 import { TEST_STEPS, AIM, receiveLink, testFrame, testStepAt } from "./testcard.js";
 

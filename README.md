@@ -13,15 +13,20 @@ computer, a locked-down laptop, a kiosk.
 
 Open the send page on the device that has the files and the receive page on
 the one that should get them. A hosted copy is at
-https://sharefolder.deemwar.com.
+https://shareq.deemwar.com (send: `/send`, receive: `/receive`).
 
 - **Send:** choose a folder or files, then **Start video**. The codes play
-  inside a border until you stop them. **Save as video** writes an MP4 to
-  pass on instead. **Speed** chooses how many codes are shown and how fast.
+  inside a border until you stop them; the border is phone-shaped by default
+  and **Landscape** turns it. **Save as video** writes an MP4 to pass on
+  instead. **Speed** chooses how many codes are shown and how fast; start
+  with Fast or Faster. The small code in the corner opens the receive page
+  when a phone scans it.
 - **Receive:** **Use camera** and fit the border in the picture, or **Open
   video file**. When everything has arrived the result is checked, and you
   can look at the files, **Save folder** (a zip) or **Share** them to another
-  app.
+  app. The result screen shows the speed and a line of figures about the
+  camera and the reader, with a **Copy** button, for reporting a slow or
+  failed transfer.
 
 The capture does not have to be clean. Codes that are blurred, missed or
 caught mid-change are made up for by later ones (a fountain code), so a poor
@@ -36,7 +41,12 @@ Each release carries two self-contained pages:
 - `receive.html`: put it on any HTTPS host (a camera needs HTTPS or
   `localhost`), or open it from disk in a desktop browser.
 
-Or build the site and serve `dist/` from any static host:
+Both pages also offer these files as a download link.
+
+Or build the site and serve `dist/` from any static host. The build writes a
+`_headers` file (content security policy, camera-only permissions) that
+Cloudflare Pages applies as it is; other hosts need the same headers set
+their own way.
 
 ```bash
 bun install        # or npm install
@@ -79,6 +89,10 @@ way round.
 - Everything is zipped in memory; the pages refuse more than 20 MB.
 - One-way: the sender never learns whether the receiver got it.
 - Changing the speed during a transfer starts it again.
+- Share passes on only the kinds of file the browser accepts: images, PDF,
+  text, audio and video. Other text files go as `.txt`; for anything else
+  use Save folder.
+- Received SVG files are listed but not previewed.
 - Results with a particular phone and screen vary. The **Test** link on the
   send page plays a short pattern that tells you which speed your camera
   can read.
