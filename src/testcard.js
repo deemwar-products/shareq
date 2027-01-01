@@ -13,7 +13,7 @@ export const CYCLE_MS = STEP_MS * TEST_STEPS.length;
 export const AIM = new Uint8Array([VERSION, 0x7d, 0x7d, 0x7d, 0x7d, 0x7d, 0x7d]);
 /** The address of the receive page, as the small code on the send page carries it: a phone's own camera opens it. */
 export const receiveLink = (where = globalThis.location) =>
-  (/^https?:$/.test(where?.protocol) && !/^(localhost|127\.|\[)/.test(where.host) ? where.origin : "https://sharefolder.deemwar.com") + "/receive";
+  (/^https?:$/.test(where?.protocol) && !/^(localhost|127\.|\[)/.test(where.host) ? where.origin : "https://shareq.deemwar.com") + "/receive";
 const isLink = (frame) => frame.length < 200 && /^https?:\/\/[^\s/]+\/receive$/.test(String.fromCharCode(...frame));
 /** The receiver is lined up when it sees the aiming code, or the send page's link to the receive page. */
 export const isAim = (frame) => (frame.length === AIM.length && frame.every((x, i) => x === AIM[i])) || isLink(frame);

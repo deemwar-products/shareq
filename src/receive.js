@@ -68,7 +68,7 @@ async function finish(run) {
     const paths = [], sizes = new Map();
     unzipSync(zip, { filter: (entry) => { if (!entry.name.endsWith("/")) { paths.push(entry.name); sizes.set(entry.name, entry.originalSize); } return false; } });
     const top = paths[0]?.includes("/") ? paths[0].split("/")[0] : "";
-    const name = top && paths.every((p) => p.startsWith(top + "/")) ? top : "sharefolder";
+    const name = top && paths.every((p) => p.startsWith(top + "/")) ? top : "shareq";
     halt();
     finished = true;
     $("download").href = URL.createObjectURL(new Blob([zip], { type: "application/zip" }));
@@ -77,7 +77,7 @@ async function finish(run) {
     const seconds = Math.max(0.1, (newest - first) / 1000), kb = zip.length / 1000;
     const amount = kb < 1000 ? (kb < 10 ? kb.toFixed(1) : Math.round(kb)) + " KB" : (kb / 1000).toFixed(1) + " MB";
     const rate = kb / seconds, speed = rate < 1000 ? (rate < 10 ? rate.toFixed(1) : Math.round(rate)) + " KB/s" : (rate / 1000).toFixed(2) + " MB/s";
-    $("facts").textContent = (name === "sharefolder" ? "" : name + " · ") + paths.length + (paths.length === 1 ? " file" : " files")
+    $("facts").textContent = (name === "shareq" ? "" : name + " · ") + paths.length + (paths.length === 1 ? " file" : " files")
       + " · " + amount + " in " + (seconds < 10 ? seconds.toFixed(1) : Math.round(seconds)) + " s · " + speed;
     list(zip, paths, sizes, top && name === top ? top + "/" : "");
     offerShare(zip, paths, sizes, name);
@@ -254,7 +254,7 @@ async function showCard(info, camera, live) {
   $("results").replaceChildren(...results.map((r, i) =>
     row([speed(r.name), percent(r), ...(seenLive ? [percent(seenLive[i])] : []), r.rate.toFixed(1) + " KB/s"], "td")));
   const read = info.frames + " of " + info.total + " recorded frames read" + (info.error ? " (decoder stopped: " + info.error + ")" : "");
-  const extra = ["sharefolder test", (camera?.width || info.width) + "x" + (camera?.height || info.height), read,
+  const extra = ["shareq test", (camera?.width || info.width) + "x" + (camera?.height || info.height), read,
     ...results.map((r, i) => r.name + " " + percent(r) + (seenLive ? " (live " + percent(seenLive[i]) + ")" : "") + " " + r.rate.toFixed(1)),
     "tiles and pictures seen: " + card.coverage().join(", ")];
   halt();

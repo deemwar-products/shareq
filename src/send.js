@@ -371,7 +371,7 @@ $("test").onclick = () => {
 function download(blob, extension) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = name.replace(/[^\w. -]+/g, "-") + "-sharefolder." + extension;
+  a.download = name.replace(/[^\w. -]+/g, "-") + "-shareq." + extension;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
   close();
